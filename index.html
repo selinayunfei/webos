@@ -1,1 +1,110 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> yunOS </title>
+        <link rel="stylesheet" href="style.css">
 
+    </head>
+    
+    <body>
+        <div class = "bottom-bar">
+            <div class = "rectangle"> 
+                <img src="media/icons/windows-0.png" style = "margin-left: 2px;">
+                <p style="margin-left: 13px; margin-top: 7px; font-size: 20px;"> Start </p>
+            </div>
+
+            <div class = "icons">
+                <img src="media/icons/msie2-2.png">
+                <img src ="media/icons/directory_explorer-5.png">
+                <img src="media/icons/channels-3.png">
+            </div>
+
+            <p id = "timeElement" style="margin-right: 16px; margin-top: 15px;"> Time </p>
+        </div>
+
+        <script>
+            function updateTime(){
+                var now = new Date();
+
+                const hours = String(now.getHours()).padStart(2,'0');
+                const minutes = String(now.getMinutes()).padStart(2,'0');
+                
+                document.getElementById('timeElement').textContent = `${hours}:${minutes}`;
+            }
+            updateTime();
+            setInterval(updateTime, 1000);
+        </script>
+
+        <div class = "trash">
+            <img src="media/icons/recycle_bin_full-4.png">
+        </div>
+
+        <div id = "welcome" class = "window">
+            <div class = header id="welcomeheader">
+                <p style = "margin-left: 2px; margin-top: 2px;"> verification </p>
+                <img id = "welcomeclose" src ="media/icons/msg_error-0.png">
+            </div>
+
+            <div id = "verifying" class = "checker">
+                <img src = "media/icons/trust0-0.png" id = "verified" style = "margin-left: -6px; margin-top: -5px; display: none;">
+            </div>
+            <p style = "margin-left: 60px; margin-top: 20px;"> I'm not a robot. </p>
+            <p id = "verifiedtext" style = "margin-left: 10px; margin-top: 15px; font-size: 13px; display: none;"> You may now close this window.</p>
+
+        </div>
+
+
+        <!-- for captcha -->
+
+        <div id = "captcha" class ="captcha-page">
+            <div class = "captcha-text">
+                <p> Select all squares with </p>
+                <h1 style = "font-size: 28px;"> Spider-man. </h1>
+                <p style = "margin-top: 25px; font-size: 15px;"> If they are all Spider-man, click all.</p>
+            </div>
+
+            <div class = "row">
+                <div class = "column">
+                    <img src="media/captcha/spidey1.jpg" class = "rightimage">
+                    <img src="media/captcha/alysaliu.jpg" class = "wrongimage">
+                    <img src="media/captcha/superman.jpg" class = "wrongimage">
+                </div>
+                
+                <div class = "column">
+                    <img src="media/captcha/batman.jpg" class = "wrongimage">
+                    <img src="media/captcha/taylor.jpg" class = "wrongimage">
+                    <img src="media/captcha/spidey2.jpg" class = "rightimage">
+                </div>
+
+                <div class = "column">
+                    <img src="media/captcha/ryangosling.jpg" class = "wrongimage">
+                    <img src="media/captcha/spidey3.jpg" class = "rightimage">
+                    <img src="media/captcha/luke.jpg" class = "wrongimage">
+                </div>
+            </div>
+
+            <div class = "captcha-buttons">
+                <img src="media/icons/reload.png" id = "refresh-btn" style = "height: 45px; cursor: pointer;">
+                <img src="media/icons/search_file_2-3.png" style = "width: 30px; height: 35px; margin-top: 7px; margin-left: 2px;">
+                <img src="media/icons/game_spider-0.png" style = "width: 30px; height: 28px; margin-top: 10px; margin-left: 2px;">
+            </div>
+
+            <div class = "verify-button" id = "verify-btn">
+                <p style = "color: white; text-align: center; margin-top: 5px;"> Verify </p>
+            </div> 
+        </div>
+
+        <div class = "window" id = "tryagain" style = "display: none;">
+            <div class = "header" id = "tryagainheader" style = "width: 200px;">
+                <p style = "margin-left: 2px; margin-top: 2px;"> error </p>
+                <img id = "errorclose" src ="media/icons/msg_error-0.png">
+            </div>
+            
+            <p> Sorry, please try again. </p>
+        </div>
+    
+     <script src = "script.js"></script>
+    </body>
+
+</html>
