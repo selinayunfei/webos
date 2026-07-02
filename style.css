@@ -194,21 +194,39 @@ body{
     box-shadow: 0 5px 10px rgba(0,0,0, 0.5);
 }
 
+/* apps */
+
 .icons img{
     padding: 5px;
     width: 35px;
 
+    cursor: pointer;
+}
+
+.icons-select{
     box-shadow: 0 5px 10px rgba(0,0,0, 0.5);
 }
 
-.trash{
-    position: absolute;
-    left: 0;
-    margin-top: 15px;
-    margin-left: 15px;
+.selected{
+    padding: 5px;
+    outline-style: dashed;
+    outline-color: rgba(102,205,255);
+    outline-width: thin;
 
-}
-.trash img{
     width: 45px;
+    height: 65px;
+
+    background-color: rgba(102,205,255,0.5);
 }
 
+.app{
+    margin-top: 15px; 
+    margin-left: 20px;
+
+    cursor: pointer;
+}
+
+.app img{
+    width: 45px;
+    height: 45px;
+}

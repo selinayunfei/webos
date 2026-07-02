@@ -150,3 +150,68 @@ Verify.addEventListener('click', () =>{
         openWindow(TryAgain);
     };
 });
+
+// Apps!
+
+var selectedIcon = undefined;
+
+// desktop apps
+function selectIcon(element){
+    element.classList.add("selected");
+    selectedIcon = element
+}
+
+function deselectIcon(element){
+    element.classList.remove("selected");
+    selectedIcon = undefined
+}
+
+function handleIconTap(element) {
+    if (element.classList.contains("selected")){
+        deselectIcon(element);
+        openWindow(window); // place-holder
+    } else {
+        selectIcon(element);
+    }
+}
+const Trash = document.querySelector('#trash')
+Trash.addEventListener("click", () => {
+    handleIconTap(Trash);
+})
+
+
+// dock apps
+
+function selectBIcon(element){
+    element.classList.add("icons-select");
+    selectedIcon = element
+}
+
+function deselectBIcon(element){
+    element.classList.remove("icons-select")
+    selectedIcon = undefined
+}
+
+function handleIconBTap(element) {
+    if (element.classList.contains("icons-select")){
+        deselectBIcon(element);
+        openWindow(window); // place-holder
+    } else {
+        selectBIcon(element);
+    }
+}
+
+const bottomIconE = document.querySelector('#microsoft-edge')
+bottomIconE.addEventListener("click", () => {
+    handleIconBTap(bottomIconE);
+})
+
+const bottomIconF = document.querySelector('#files')
+bottomIconF.addEventListener("click", () => {
+    handleIconBTap(bottomIconF);
+})
+
+const bottomIconS = document.querySelector('#satellite')
+bottomIconS.addEventListener("click", () => {
+    handleIconBTap(bottomIconS);
+})

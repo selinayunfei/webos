@@ -15,9 +15,9 @@
             </div>
 
             <div class = "icons">
-                <img src="media/icons/msie2-2.png">
-                <img src ="media/icons/directory_explorer-5.png">
-                <img src="media/icons/channels-3.png">
+                <img src="media/icons/msie2-2.png" id = "microsoft-edge">
+                <img src ="media/icons/directory_explorer-5.png" id = "files">
+                <img src="media/icons/channels-3.png" id = "satellite">
             </div>
 
             <p id = "timeElement" style="margin-right: 16px; margin-top: 15px;"> Time </p>
@@ -35,10 +35,6 @@
             updateTime();
             setInterval(updateTime, 1000);
         </script>
-
-        <div class = "trash">
-            <img src="media/icons/recycle_bin_full-4.png">
-        </div>
 
         <div id = "welcome" class = "window">
             <div class = header id="welcomeheader">
@@ -103,6 +99,14 @@
             
             <p> Sorry, please try again. </p>
         </div>
+
+    <!-- apps -->
+
+        <div class = "app" id = "trash">
+            <img src="media/icons/recycle_bin_full-4.png">
+            <p style = "font-size: 15px;"> Trash </p>
+        </div>
+
     
      <script src = "script.js"></script>
     </body>
